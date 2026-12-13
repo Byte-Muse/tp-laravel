@@ -16,15 +16,21 @@ class ProduitService
     { return Produit::findOrFail($id); }                       //findOrFail finds the product by id, or raises an error if it doesn't exist. Laravel turns that error into a 404
 
     public function create(CreateProduitDTO $dto): Produit
-{
-    return Produit::create($dto->toArray());
-}
+    {
+        return Produit::create($dto->toArray());
+    }
 
     public function update(int $id, UpdateProduitDTO $dto): Produit
     {
         $produit = $this->getById($id);
         $produit->update($dto->toArray());
         return $produit->refresh();
+    }
+
+    public function delete(int $id): void
+    {
+        $produit = $this->getById($id);
+        $produit->delete();
     }
 }
 

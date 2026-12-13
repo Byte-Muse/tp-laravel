@@ -10,6 +10,7 @@ use App\Services\ProduitService;
 use Illuminate\Http\JsonResponse;
 use App\DTOs\Produit\UpdateProduitDTO;
 use App\Http\Requests\Produit\UpdateProduitRequest;
+use Illuminate\Http\Response;
 
 class ProduitController extends Controller
 {
@@ -73,5 +74,11 @@ public function show(int $id): JsonResponse
         $produit = $this->produitService->update($id, $dto);
 
         return (new ProduitResource($produit))->response();
+    }
+
+    public function destroy(int $id): Response
+    {
+        $this->produitService->delete($id);
+        return response()->noContent();
     }
 }
