@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\ProduitController;
 
 Route::prefix('produits')->group(function () {
     Route::get('/', [ProduitController::class, 'index']);
-    Route::get('/{id}', [ProduitController::class, 'show'])
-        ->whereNumber('id');
+    Route::get('/{id}', [ProduitController::class, 'show'])->whereNumber('id');
+
+    Route::post('/', [ProduitController::class, 'store']);
 });
