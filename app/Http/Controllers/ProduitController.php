@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Produit;
 
+
 class ProduitController extends Controller
 {
     public function index()
